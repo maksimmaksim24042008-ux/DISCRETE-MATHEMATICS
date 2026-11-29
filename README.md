@@ -180,3 +180,436 @@ public class Main {
 
  ```
 
+### 7. Задание 3
+
+#### Сортировка пузырьком( простым )
+
+
+```java
+
+import java.io.PrintStream;
+import java.util.Scanner;
+
+public class Main {
+    public static Scanner in = new Scanner(System.in);
+    public static PrintStream out = System.out;
+
+
+   // счетчик обменов и сравнений
+    static int swaps = 0;
+    static int comparisons = 0;
+
+
+   // для сокращения кода, функция, которая делает обмены
+    static void swap(int[] a, int i, int j) {
+        int t = a[i];
+        a[i] = a[j];
+        a[j] = t;
+        swaps++;
+    }
+
+   // сам алгоритм сортировки 
+    static void bubbleSort(int[] a) {
+        for (int i = 1; i < a.length; i++) {
+            for (int j = 0; j < a.length - i; j++) {
+                comparisons++;
+                if (a[j] > a[j + 1])
+                    swap(a, j, j + 1);
+            }
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] a = {5, 7, 6, 1, 8, 3, 4, 2, 9};
+
+        bubbleSort(a); // сортируем
+
+        for (int i = 0; i < a.length; i++) { // вывод отсортированной перестановки
+            out.print(a[i] + " ");
+        }
+        out.println();
+        out.println("Количество обменов " + swaps);
+        out.println("Количество сравнений " + comparisons);
+    }
+}
+
+```
+
+### 6. Output Задания 3(обычный пузырёк) 
+ ```
+1 2 3 4 5 6 7 8 9 
+Количество обменов 18
+Количество сравнений 36
+
+ ```
+#### Сортировка пузырьком( модифицированным)
+```java
+
+import java.io.PrintStream;
+import java.util.Scanner;
+
+public class Main {
+    public static Scanner in = new Scanner(System.in);
+    public static PrintStream out = System.out;
+
+
+   // счетчик обменов и сравнений
+    static int swaps = 0;
+    static int comparisons = 0;
+
+
+   // для сокращения кода, функция, которая делает обмены
+    static void swap(int[] a, int i, int j) {
+        int t = a[i];
+        a[i] = a[j];
+        a[j] = t;
+        swaps++;
+    }
+
+   // сам алгоритм сортировки
+   // добавляется флаг, который остановит цикл, когда уже всё отсортируется
+   // не делая лишнюю итерацию( поэтому у нас уже 35 сравнений, так как изначально
+   // 9 на своём месте
+    static void bubbleSortMod(int[] a) {
+        for (int i = 1; i < a.length; i++) {
+            boolean flag = true;
+            for (int j = 0; j < a.length - i; j++) {
+                comparisons++;
+                if (a[j] > a[j + 1]) {
+                    swap(a, j, j + 1);
+                    flag = false;
+                }
+            }
+            if (flag)
+                break;
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] a = {5, 7, 6, 1, 8, 3, 4, 2, 9};
+
+        bubbleSortMod(a); // сортируем
+
+        for (int i = 0; i < a.length; i++) { // вывод отсортированной перестановки
+            out.print(a[i] + " ");
+        }
+        out.println();
+        out.println("Количество обменов " + swaps);
+        out.println("Количество сравнений " + comparisons);
+    }
+}
+
+```
+
+### 6. Output Задания 3 ( модицифированный пузырёк)
+ ```
+1 2 3 4 5 6 7 8 9 
+Количество обменов 18
+Количество сравнений 35
+
+ ```
+#### Сортировка выбора максимума
+```java
+
+import java.io.PrintStream;
+import java.util.Scanner;
+
+public class Main {
+    public static Scanner in = new Scanner(System.in);
+    public static PrintStream out = System.out;
+
+
+   // счетчик обменов и сравнений
+    static int swaps = 0;
+    static int comparisons = 0;
+
+
+   // для сокращения кода, функция, которая делает обмены
+    static void swap(int[] a, int i, int j) {
+        int t = a[i];
+        a[i] = a[j];
+        a[j] = t;
+        swaps++;
+    }
+
+   // сам алгоритм сортировки
+   // обмены здесь сразу на конечную отсортированную позицию, поэтому их здесь меньше
+
+    static void selectionSort(int[] a) {
+        for (int i = a.length - 1; i > 0; i--) {
+            int maxId = 0;
+            for (int j = 1; j <= i; j++) {
+                comparisons++;
+                if (a[j] > a[maxId]) {
+                    maxId = j;
+                }
+            }
+            swap(a, i, maxId);
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] a = {5, 7, 6, 1, 8, 3, 4, 2, 9};
+
+        selectionSort(a); // сортируем
+
+        for (int i = 0; i < a.length; i++) { // вывод отсортированной перестановки
+            out.print(a[i] + " ");
+        }
+        out.println();
+        out.println("Количество обменов " + swaps);
+        out.println("Количество сравнений " + comparisons);
+    }
+}
+
+```
+
+### 6. Output Задания 3 ( выбора максимума )
+ ```
+1 2 3 4 5 6 7 8 9 
+Количество обменов 8
+Количество сравнений 36
+
+ ```
+
+#### Сортировка встваками
+```java
+
+import java.io.PrintStream;
+import java.util.Scanner;
+
+public class Main {
+    public static Scanner in = new Scanner(System.in);
+    public static PrintStream out = System.out;
+
+
+   // счетчик обменов и сравнений
+    static int swaps = 0;
+    static int comparisons = 0;
+
+
+   // для сокращения кода, функция, которая делает обмены
+    static void swap(int[] a, int i, int j) {
+        int t = a[i];
+        a[i] = a[j];
+        a[j] = t;
+        swaps++;
+    }
+
+   // сам алгоритм сортировки
+   // обменов здесь больше чем в выборе максимума, но меньше сравнений
+   // так как перестановка частично упорядочена
+
+    static void insertionSort(int[] a) {
+        for (int i = 1; i < a.length; i++) {
+            int t = a[i];
+            int j = i - 1;
+            while (j >= 0) {
+                comparisons++;
+                if (a[j] > t) {
+                    swaps++;
+                    a[j + 1] = a[j];
+                    j--;
+                } else break;
+            }
+            a[j + 1] = t;
+        }
+    }
+
+    public static void main(String[] args) {
+        int[] a = {5, 7, 6, 1, 8, 3, 4, 2, 9};
+
+        insertionSort(a); // сортируем
+
+        for (int i = 0; i < a.length; i++) { // вывод отсортированной перестановки
+            out.print(a[i] + " ");
+        }
+        out.println();
+        out.println("Количество обменов " + swaps);
+        out.println("Количество сравнений " + comparisons);
+    }
+}
+
+```
+
+### 6. Output Задания 3 ( вставками )
+ ```
+1 2 3 4 5 6 7 8 9 
+Количество обменов 18
+Количество сравнений 25
+
+ ```
+
+#### Сортировка быстрая сортировка
+```java
+
+import java.io.PrintStream;
+import java.util.Scanner;
+
+public class Main {
+    public static Scanner in = new Scanner(System.in);
+    public static PrintStream out = System.out;
+
+
+   // счетчик обменов и сравнений
+    static int swaps = 0;
+    static int comparisons = 0;
+
+
+   // для сокращения кода, функция, которая делает обмены
+    static void swap(int[] a, int i, int j) {
+        int t = a[i];
+        a[i] = a[j];
+        a[j] = t;
+        swaps++;
+    }
+
+   // сам алгоритм сортировки
+
+    static void mergeSort(int[] a, int left, int right) {
+        if (left < right) {
+            int mid = left + (right - left) / 2;
+
+            mergeSort(a, left, mid);
+            mergeSort(a, mid + 1, right);
+
+            merge(a, left, mid, right);
+        }
+    }
+
+    public static void quickSort(int[] a, int low, int high) {
+        if (low < high) {
+
+            int middle = low + (high - low) / 2;
+            int pivot = a[middle];
+
+
+            int i = low, j = high;
+            while (i <= j) {
+                while (a[i] < pivot) {
+                    i++;
+                    comparisons++;
+                }
+                while (a[j] > pivot) {
+                    j--;
+                    comparisons++;
+                }
+                comparisons++;
+                if (i <= j) {
+                    swap(a, i, j);
+                    i++;
+                    j--;
+                }
+            }
+
+            quickSort(a, low, j);
+            quickSort(a, i, high);
+        }
+    }
+    public static void main(String[] args) {
+        int[] a = {5, 7, 6, 1, 8, 3, 4, 2, 9};
+
+        quickSort(a, 0 ,a.length-1); // сортируем
+
+        for (int i = 0; i < a.length; i++) { // вывод отсортированной перестановки
+            out.print(a[i] + " ");
+        }
+        out.println();
+        out.println("Количество обменов " + swaps);
+        out.println("Количество сравнений " + comparisons);
+    }
+}
+
+```
+
+### 6. Output Задания 3 ( быстрая сортировка )
+ ```
+1 2 3 4 5 6 7 8 9 
+Количество обменов 9
+Количество сравнений 26
+
+ ```
+
+#### Сортировка двоичной кучкой
+```java
+
+import java.io.PrintStream;
+import java.util.Scanner;
+
+public class Main {
+    public static Scanner in = new Scanner(System.in);
+    public static PrintStream out = System.out;
+
+
+   // счетчик обменов и сравнений
+    static int swaps = 0;
+    static int comparisons = 0;
+
+
+   // для сокращения кода, функция, которая делает обмены
+    static void swap(int[] a, int i, int j) {
+        int t = a[i];
+        a[i] = a[j];
+        a[j] = t;
+        swaps++;
+    }
+
+   // сам алгоритм сортировки
+   // вышло больше сравнений, но алгоритм не требует дополнительной памяти
+   
+    static void heapSort(int[] a) {
+        int n = a.length;
+
+        for (int i = n / 2 - 1; i >= 0; i--) {
+            heapify(a, n, i);
+        }
+
+        for (int i = n - 1; i > 0; i--) {
+            swap(a, 0, i);
+            heapify(a, i, 0);
+        }
+    }
+
+    static void heapify(int[] a, int n, int i) {
+        int largest = i;
+        int l = 2 * i + 1;
+        int r = 2 * i + 2;
+
+        if (l < n) {
+            comparisons++;
+            if (a[l] > a[largest])
+                largest = l;
+        }
+        if (r < n) {
+            comparisons++;
+            if (a[r] > a[largest])
+                largest = r;
+        }
+        if (largest != i) {
+            swap(a, i, largest);
+            heapify(a, n, largest);
+        }
+    }
+    public static void main(String[] args) {
+        int[] a = {5, 7, 6, 1, 8, 3, 4, 2, 9};
+
+        heapSort(a); // сортируем
+
+        for (int i = 0; i < a.length; i++) { // вывод отсортированной перестановки
+            out.print(a[i] + " ");
+        }
+        out.println();
+        out.println("Количество обменов " + swaps);
+        out.println("Количество сравнений " + comparisons);
+    }
+}
+
+```
+
+### 6. Output Задания 3 ( двоичной кучкой )
+ ```
+1 2 3 4 5 6 7 8 9 
+Количество обменов 22
+Количество сравнений 33
+
+ ```
