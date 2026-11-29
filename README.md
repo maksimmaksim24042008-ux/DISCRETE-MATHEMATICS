@@ -433,7 +433,90 @@ public class Main {
 Количество сравнений 25
 
  ```
+#### 4) Сортировка слиянием
 
+java
+```
+import java.io.PrintStream;
+import java.util.Scanner;
+
+public class Main {
+    public static Scanner in = new Scanner(System.in);
+    public static PrintStream out = System.out;
+
+
+   // счетчик обменов и сравнений
+    static int swaps = 0;
+    static int comparisons = 0;
+
+
+   // для сокращения кода, функция, которая делает обмены
+    static void swap(int[] a, int i, int j) {
+        int t = a[i];
+        a[i] = a[j];
+        a[j] = t;
+        swaps++;
+    }
+
+   // сам алгоритм сортировки
+   // вышло больше обменов, однако это не обмены, а копирования, а они
+   // легче компьютеру
+
+    static void mergeSort(int[] a, int left, int right) {
+        if (left < right) {
+            int mid = left + (right - left) / 2;
+
+            mergeSort(a, left, mid);
+            mergeSort(a, mid + 1, right);
+
+            merge(a, left, mid, right);
+        }
+    }
+
+    static void merge(int[] a, int left, int mid, int right) {
+        int[] t = new int[right - left + 1];
+        int i = left;
+        int j = mid + 1;
+        int k = 0;
+
+        while (i <= mid && j <= right) {
+            comparisons++;
+            if (a[i] <= a[j])
+                t[k++] = a[i++];
+            else
+                t[k++] = a[j++];
+        }
+
+        while (i <= mid)
+            t[k++] = a[i++];
+        while (j <= right)
+            t[k++] = a[j++];
+        for (i = 0; i < t.length; i++) {
+            a[left + i] = t[i];
+            swaps++;
+        }
+    }
+    public static void main(String[] args) {
+        int[] a = {5, 7, 6, 1, 8, 3, 4, 2, 9};
+
+        mergeSort(a,0,a.length-1); // сортируем
+
+        for (int i = 0; i < a.length; i++) { // вывод отсортированной перестановки
+            out.print(a[i] + " ");
+        }
+        out.println();
+        out.println("Количество обменов " + swaps);
+        out.println("Количество сравнений " + comparisons);
+    }
+}
+```
+### 6. Output Задания 3 ( слиянием )
+ ```
+1 2 3 4 5 6 7 8 9 
+Количество обменов 29
+Количество сравнений 21
+
+ ```
 #### 5) Сортировка быстрая сортировка
 ```java
 
