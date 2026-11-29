@@ -176,7 +176,7 @@ public class Main {
 
 ### 7. Задание 3
 
-#### Сортировка пузырьком( простым )
+#### 1) Сортировка пузырьком( простым )
 
 
 ```java
@@ -236,7 +236,7 @@ public class Main {
 Количество сравнений 36
 
  ```
-#### Сортировка пузырьком( модифицированным)
+#### 2) Сортировка пузырьком( модифицированным)
 ```java
 
 import java.io.PrintStream;
@@ -302,7 +302,7 @@ public class Main {
 Количество сравнений 35
 
  ```
-#### Сортировка выбора максимума
+#### 3) Сортировка выбора максимума
 ```java
 
 import java.io.PrintStream;
@@ -366,7 +366,7 @@ public class Main {
 
  ```
 
-#### Сортировка встваками
+#### 4) Сортировка встваками
 ```java
 
 import java.io.PrintStream;
@@ -434,7 +434,7 @@ public class Main {
 
  ```
 
-#### Сортировка быстрая сортировка
+#### 5) Сортировка быстрая сортировка
 ```java
 
 import java.io.PrintStream;
@@ -459,17 +459,6 @@ public class Main {
     }
 
    // сам алгоритм сортировки
-
-    static void mergeSort(int[] a, int left, int right) {
-        if (left < right) {
-            int mid = left + (right - left) / 2;
-
-            mergeSort(a, left, mid);
-            mergeSort(a, mid + 1, right);
-
-            merge(a, left, mid, right);
-        }
-    }
 
     public static void quickSort(int[] a, int low, int high) {
         if (low < high) {
@@ -524,7 +513,7 @@ public class Main {
 
  ```
 
-#### Сортировка двоичной кучкой
+####  6) Сортировка двоичной кучкой
 ```java
 
 import java.io.PrintStream;
